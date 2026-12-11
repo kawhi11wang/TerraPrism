@@ -9,29 +9,71 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body id="top">
-  <a class="skip" href="#abstract">Skip to abstract</a>
-  <header><nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TerraPrism</a>
-    <div class="links"><a href="#abstract">Abstract</a></div>
-  </nav></header>
+  <a class="skip" href="#abstract">Skip to overview</a>
+  <nav class="topbar" aria-label="Project sections">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TerraPrism</a>
+      <div class="links"><a href="#abstract">Overview</a><a href="#videos">Highlights</a><a href="#results">Results</a></div>
+    </div>
+  </nav>
+  <header class="cover">
+    <img src="./assets/hkust-flight.jpg" alt="" fetchpriority="high">
+    <div class="cover-copy">
+      <p class="wordmark">Terra<span>Prism</span></p>
+      <h1>GPS-Denied Localization in a VLM Subspace</h1>
+      <p class="authors">Junling Wang · Zhaoteng Ye · Jingao Xu · Mo Li</p>
+      <p class="affiliation">The University of Hong Kong<br>The Hong Kong University of Science and Technology</p>
+      <a class="watch" href="#videos">Watch video highlights</a>
+    </div>
+  </header>
   <main>
-    <section class="hero" aria-labelledby="project">
-      <img class="cover" src="./assets/hkust-flight.jpg" alt="Drone view of HKUST campus buildings between a wooded hillside and an athletics track." fetchpriority="high">
-      <div class="scrim"></div>
-      <div class="wrap hero-content">
-        <h1 id="project">Terra<span>Prism</span></h1>
-        <p class="title">GPS-Denied Localization<br>in a VLM Subspace</p>
-        <p class="authors">Junling Wang · Zhaoteng Ye · Jingao Xu · Mo Li</p>
-        <p class="affiliation">The University of Hong Kong<br>The Hong Kong University of Science and Technology</p>
-      </div>
-      <span class="photo-caption">Field imagery · HKUST, Hong Kong</span>
-    </section>
-    <section class="wrap abstract" id="abstract" aria-labelledby="abstract-heading">
-      <h2 id="abstract-heading">Abstract</h2>
-      <div>
+    <section class="overview" id="abstract" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview</h2>
+      <div class="abstract-copy">
         <p>A long-standing concern with GPS is its vulnerability to satellite signal loss. Recent work opens a new way to GPS-denied localization by matching a drone’s images against images rendered from 3D GIS models at known geo-locations. However, rendered and real images differ in appearance or style, and reliably matching them requires an understanding of the spatial structure behind images, which existing texture- or semantics-based features lack. Vision-language models (VLMs) begin to offer such understanding, yet querying them end-to-end is slow and prone to hallucination.</p>
         <p>Inspired by interpretability studies showing that VLMs encode different aspects of an image in distinct subspaces, we propose TerraPrism, the first system to extract and localize images within the spatial structure subspace of a VLM. Just as a prism separates light into colors, TerraPrism separates the subspace through Contrastive Subspace Decoupling, and matches rendered and real images within it through Spatial Structure Fingerprinting. Real-world experiments show that TerraPrism achieves a Top-5 success rate of 94.71% and a mean error of 1.67 m, at 203.4 ms per query against 226,326 rendered images. Portable across VLMs from five families, TerraPrism identifies the layer in each that best captures spatial understanding, shedding light on how to open the VLM black box. Artifacts will be publicly released before publication.</p>
       </div>
+    </section>
+    <section id="videos" aria-labelledby="videos-heading">
+      <h2 id="videos-heading">Video Highlights</h2>
+      <p class="section-intro">The solid drone follows the reference trajectory in pink. The translucent green drone shows the predicted position. The bottom row in each replay pairs the camera image with the selected GIS view and shows their RoMa correspondences.</p>
+      <figure class="film">
+        <figcaption><h3 id="hku-title">HKU campus flight</h3><p id="hku-desc">A continuous flight past hillside buildings. The camera view and the five retrieved GIS views update alongside the 3D replay.</p><span>54 seconds · 2× playback</span></figcaption>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="./assets/hku-flight-demo.jpg" aria-labelledby="hku-title" aria-describedby="hku-desc">
+          <source src="./assets/hku-flight-demo.mp4" type="video/mp4">
+          <a href="./assets/hku-flight-demo.mp4">Open the HKU flight video</a>
+        </video>
+      </figure>
+      <figure class="film">
+        <figcaption><h3 id="hkust-title">HKUST campus and athletics field</h3><p id="hkust-desc">Two flight segments follow the campus buildings and the athletics field. The reference trajectory comes from the flight’s SRT telemetry.</p><span>1 minute 10 seconds · 2× playback</span></figcaption>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="./assets/hkust-flight-demo.jpg" aria-labelledby="hkust-title" aria-describedby="hkust-desc">
+          <source src="./assets/hkust-flight-demo.mp4" type="video/mp4">
+          <a href="./assets/hkust-flight-demo.mp4">Open the HKUST flight video</a>
+        </video>
+      </figure>
+    </section>
+    <section id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Overall Performance</h2>
+      <dl class="metrics">
+        <div><dt>Top-5 success rate</dt><dd>94.71<span>%</span></dd></div>
+        <div><dt>Mean localization error</dt><dd>1.67 <span>m</span></dd></div>
+        <div><dt>Mean query latency</dt><dd>203.4 <span>ms</span></dd></div>
+      </dl>
+      <p class="section-intro">Against 226,326 rendered views, TerraPrism retrieves the ground-truth view in the top five for 94.71% of queries, 11.69 percentage points above the strongest baseline at Top-5.</p>
+      <div class="plots">
+        <figure><a href="./assets/coarse-matching.png"><img src="./assets/coarse-matching.png" alt="Matching success at Top-1, Top-5 and Top-10. TerraPrism achieves 79.77%, 94.71% and 96.76%, respectively." loading="lazy" width="978" height="588"></a><figcaption>Coarse matching accuracy</figcaption></figure>
+        <figure><a href="./assets/fine-localization.png"><img src="./assets/fine-localization.png" alt="Cumulative localization error for TerraPrism and TerraSLAM at Mill-19 (simple scene) and HKU (complex scene)." loading="lazy" width="1008" height="588"></a><figcaption>Fine localization error</figcaption></figure>
+        <figure><a href="./assets/site-performance.png"><img src="./assets/site-performance.png" alt="Distributions of TerraPrism localization error and latency at HKU, CMU Mill-19 and HKUST." loading="lazy" width="960" height="588"></a><figcaption>Performance across sites</figcaption></figure>
+      </div>
+      <table>
+        <caption>Localization results by site</caption>
+        <thead><tr><th scope="col">Site</th><th scope="col">Mean error</th><th scope="col">P99 error</th><th scope="col">Mean latency</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HKU</th><td>1.44 m</td><td>4.80 m</td><td>204.5 ms</td></tr>
+          <tr><th scope="row">CMU Mill-19</th><td>1.84 m</td><td>3.95 m</td><td>198.2 ms</td></tr>
+          <tr><th scope="row">HKUST</th><td>2.02 m</td><td>5.00 m</td><td>203.6 ms</td></tr>
+        </tbody>
+      </table>
     </section>
   </main>
 </body>
