@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112a25">
+  <meta name="description" content="TerraPrism matches drone photographs to georeferenced 3D models using spatial structure learned from a vision-language model.">
+  <title>TerraPrism · GPS-Denied Localization in a VLM Subspace</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#abstract">Skip to abstract</a>
+  <header><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TerraPrism</a>
+    <div class="links"><a href="#abstract">Abstract</a></div>
+  </nav></header>
+  <main>
+    <section class="hero" aria-labelledby="project">
+      <img class="cover" src="./assets/hkust-flight.jpg" alt="Drone view of HKUST campus buildings between a wooded hillside and an athletics track." fetchpriority="high">
+      <div class="scrim"></div>
+      <div class="wrap hero-content">
+        <h1 id="project">Terra<span>Prism</span></h1>
+        <p class="title">GPS-Denied Localization<br>in a VLM Subspace</p>
+        <p class="authors">Junling Wang · Zhaoteng Ye · Jingao Xu · Mo Li</p>
+        <p class="affiliation">The University of Hong Kong<br>The Hong Kong University of Science and Technology</p>
+      </div>
+      <span class="photo-caption">Field imagery · HKUST, Hong Kong</span>
+    </section>
+    <section class="wrap abstract" id="abstract" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <div>
+        <p>A long-standing concern with GPS is its vulnerability to satellite signal loss. Recent work opens a new way to GPS-denied localization by matching a drone’s images against images rendered from 3D GIS models at known geo-locations. However, rendered and real images differ in appearance or style, and reliably matching them requires an understanding of the spatial structure behind images, which existing texture- or semantics-based features lack. Vision-language models (VLMs) begin to offer such understanding, yet querying them end-to-end is slow and prone to hallucination.</p>
+        <p>Inspired by interpretability studies showing that VLMs encode different aspects of an image in distinct subspaces, we propose TerraPrism, the first system to extract and localize images within the spatial structure subspace of a VLM. Just as a prism separates light into colors, TerraPrism separates the subspace through Contrastive Subspace Decoupling, and matches rendered and real images within it through Spatial Structure Fingerprinting. Real-world experiments show that TerraPrism achieves a Top-5 success rate of 94.71% and a mean error of 1.67 m, at 203.4 ms per query against 226,326 rendered images. Portable across VLMs from five families, TerraPrism identifies the layer in each that best captures spatial understanding, shedding light on how to open the VLM black box. Artifacts will be publicly released before publication.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
